@@ -191,20 +191,20 @@ ESFile::ensureDirectoryExists(const std::string &fullPath) {
         if ((buf.st_mode & S_IFDIR) == 0) {
             ESErrorReporter::logError("ESFile", "File exists and is not a directory: %s", fullPath.c_str());
             ESAssert(false);
-            return NULL;  // Ensure a crash downstream rather than mucking things up further
+            return "";  // Ensure a crash downstream rather than mucking things up further
         }
     } else {
         if (errno != ENOENT) {
             // Something other than "not existent"
             ESErrorReporter::logError("ESFile", "Error running stat on supposed directory %s: %s", fullPath.c_str(), strerror(errno));
             ESAssert(false);
-            return NULL;  // Ensure a crash downstream rather than mucking things up further
+            return "";  // Ensure a crash downstream rather than mucking things up further
         }
         st = mkdir(fullPath.c_str(), 0777);
         if (st != 0) {
             ESErrorReporter::logError("ESFile", "Error creating directory %s: %s", fullPath.c_str(), strerror(errno));
             ESAssert(false);
-            return NULL;  // Ensure a crash downstream rather than mucking things up further
+            return "";  // Ensure a crash downstream rather than mucking things up further
         }
     }
     return fullPath;
